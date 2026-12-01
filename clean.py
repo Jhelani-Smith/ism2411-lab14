@@ -38,3 +38,67 @@ df.columns = df.columns.str.lower().str.replace(" ", "_")
 
 print("\nUpdated column names:")
 print(df.columns.tolist())
+
+
+# EXERCISE 3: HANDLE MISSING VALUES
+
+print("\nEXERCISE 3: HANDLE MISSING VALUES")
+
+print("Shape before cleaning:", df.shape)
+
+# Drop rows missing essential information.
+df = df.dropna(subset=["order_id", "order_date"])
+
+# Fill missing numeric values with their column mean.
+# The mean provides an estimate for missing quantities.
+df["quantity_sold"] = df["quantity_sold"].fillna(
+    df["quantity_sold"].mean()
+)
+
+print("Shape after cleaning:", df.shape)
+
+print("\nRemaining missing values:")
+print(df.isnull().sum())
+
+# EXERCISE 4: FIX DATA TYPES
+
+print("\nEXERCISE 4: FIX DATA TYPES")
+
+
+df["order_date"] = pd.to_datetime(
+    df["order_date"], errors="coerce"
+)
+
+print("Invalid or missing dates:", df["order_date"].isna().sum())
+
+
+df["unit_price"] = (
+    df["unit_price"]
+    .str.replace("$", "", regex=False)
+    .str.replace(",", "", regex=False)
+    .str.replace("-$", "-", regex=False)
+)
+
+
+df["unit_price"] = pd.to_numeric(
+    df["unit_price"], errors="coerce"
+)
+
+
+df["unit_price"] = df["unit_price"].fillna(
+    df["unit_price"].mean()
+)
+
+
+df["quantity_sold"] = df["quantity_sold"].round().astype(int)
+
+
+df["revenue"] = (
+    df["unit_price"] * df["quantity_sold"]
+).round(2)
+
+print("\nUpdated data types:")
+print(df.dtypes)
+
+print("\nFirst five rows:")
+print(df.head())
