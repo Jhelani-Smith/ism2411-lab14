@@ -102,3 +102,46 @@ print(df.dtypes)
 
 print("\nFirst five rows:")
 print(df.head())
+
+# EXERCISE 5: REMOVE DUPLICATES
+
+print("\nEXERCISE 5: REMOVE DUPLICATES")
+
+
+print("Number of duplicate rows:", df.duplicated().sum())
+
+
+df = df.drop_duplicates()
+
+
+print("Shape after removing duplicates:", df.shape)
+
+
+# EXERCISE 6: ANALYZE SUSPICIOUS STATISTICS
+
+print("\nEXERCISE 6: ANALYZE SUSPICIOUS STATISTICS")
+
+
+print(df.describe())
+
+
+print("\nRows with quantity 9999:", (df["quantity_sold"] == 9999).sum())
+
+df = df[df["quantity_sold"] != 9999]
+
+
+print("Shape after removing placeholder quantities:", df.shape)
+
+
+print("\nNegative revenue records:", (df["revenue"] < 0).sum())
+
+
+# SUSPICIOUS STATISTICS:
+#
+# 1. Extremely high quantity_sold values may indicate data-entry
+#    errors or placeholder instead of actual purchases.
+#
+# 2. Negative revenue values could represent refunds or returns 
+#
+# 3. A quantity_sold value of 9999 is treated as a placeholder
+#    and not an actual sale, so those rows are removed.
