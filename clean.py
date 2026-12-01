@@ -1,3 +1,21 @@
+# REFLECTION 1:
+# The most ambiguous decision was how to handle missing customer IDs
+# and regions. I would want customer information in order to decide what 
+# infomation.needs to be included.
+
+
+# REFLECTION 2:
+# I would say every comment shows my reasoning.
+
+
+# REFLECTION 3:
+# I didn not expect the The maximum revenue to be
+# much higher than the median revenue 
+#
+
+
+
+
 
 import pandas as pd
 
@@ -175,17 +193,3 @@ print("\nFirst five rows of cleaned data:")
 print(df_check_dates.head())
 
 
-# REFLECTION 1:
-# The most ambiguous decision was how to handle missing customer IDs
-# and regions. I would want customer information in order to decide what 
-# infomation.needs to be included.
-
-
-# REFLECTION 2:
-# I would say every comment shows my reasoning.
-
-
-# REFLECTION 3:
-# I didn not expect the The maximum revenue to be
-# much higher than the median revenue 
-#
