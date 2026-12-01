@@ -145,3 +145,47 @@ print("\nNegative revenue records:", (df["revenue"] < 0).sum())
 #
 # 3. A quantity_sold value of 9999 is treated as a placeholder
 #    and not an actual sale, so those rows are removed.
+
+
+# EXERCISE 7: SAVE THE CLEANED CSV
+
+print("\nEXERCISE 7: SAVE THE CLEANED CSV")
+
+# Save the cleaned DataFrame to a new CSV file.
+df.to_csv("data/clean_sales.csv", index=False)
+
+print("Cleaned CSV file saved successfully.")
+
+# Reload the CSV without specifying date formats.
+df_check = pd.read_csv("data/clean_sales.csv")
+
+print("\nInformation after reloading without parse_dates:")
+df_check.info()
+
+# Reload the CSV while converting order_date into datetime.
+df_check_dates = pd.read_csv(
+    "data/clean_sales.csv",
+    parse_dates=["order_date"]
+)
+
+print("\nInformation after reloading with parse_dates:")
+df_check_dates.info()
+
+print("\nFirst five rows of cleaned data:")
+print(df_check_dates.head())
+
+
+# REFLECTION 1:
+# The most ambiguous decision was how to handle missing customer IDs
+# and regions. I would want customer information in order to decide what 
+# infomation.needs to be included.
+
+
+# REFLECTION 2:
+# I would say every comment shows my reasoning.
+
+
+# REFLECTION 3:
+# I didn not expect the The maximum revenue to be
+# much higher than the median revenue 
+#
